@@ -1,3 +1,4 @@
 ---
 
-miniflux_download_url: "https://github.com/miniflux/miniflux/releases/download/{{ miniflux_version }}/miniflux-linux-amd64"
+miniflux_download_url: "https://github.com/miniflux/v2/releases/download/{{ miniflux_version }}/miniflux-linux-amd64"
+miniflux_download_checksum: "sha256:3b42bb6e3137c0990b0c057d2f06843a2d0ddea24ba1d19dd722d3f226819e58"

@@ -1,3 +1,4 @@
 ---
 
-miniflux_download_url: "https://github.com/miniflux/miniflux/releases/download/{{ miniflux_version }}/miniflux-linux-armv6"
+miniflux_download_url: "https://github.com/miniflux/v2/releases/download/{{ miniflux_version }}/miniflux-linux-armv6"
+miniflux_download_checksum: "sha256:67126c764d68b40d8c7723d3a54d4174e354691512e5d5f1e9fd20022a587de0"

@@ -11,7 +11,7 @@
     postgresql_version: 13
     postgresql_users:
       - name: miniflux
-        password: miniflux
+        password: "{{ miniflux_test_dbpassword }}"
         db: "miniflux"
 
     postgresql_databases:
@@ -21,10 +21,14 @@
 
     miniflux_dbname: miniflux
     miniflux_dbuser: miniflux
-    miniflux_dbpassword: "miniflux"
+    miniflux_dbpassword: "{{ miniflux_test_dbpassword }}"
     miniflux_conf_extra_options:
       - METRICS_COLLECTOR=1
   pre_tasks:
+    - name: Generate throwaway test database password
+      ansible.builtin.set_fact:
+        miniflux_test_dbpassword: "{{ lookup('ansible.builtin.password', '/dev/null length=24 chars=ascii_letters,digits') }}"
+
     - name: Ubuntu | Install python3
       ansible.builtin.raw: test -e /usr/bin/python3 || (apt -y update && apt install -y python3-minimal)
       register: python3

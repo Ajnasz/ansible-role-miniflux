@@ -2,7 +2,8 @@
 
 - name: "Download miniflux binary"
   ansible.builtin.get_url:
-    url: "{{ miniflux_download_url_armv7 }}"
+    url: "{{ miniflux_download_url }}"
+    checksum: "{{ miniflux_download_checksum }}"
     dest: "/usr/local/bin/miniflux"
     mode: "0755"
     owner: "root"
