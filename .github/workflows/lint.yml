@@ -61,7 +61,7 @@ jobs:
         if: ${{ always() }}
       - name: Run Checkov action
         id: checkov
-        uses: bridgecrewio/checkov-action@c10e2438743528f9e4549758fad8b7a62052541d
+        uses: bridgecrewio/checkov-action@13f0728da4f4b0f911cd01a766dd929ba15d6604
         with:
           directory: ${{ env.ANSIBLE_ROLE }}
           soft_fail: true
