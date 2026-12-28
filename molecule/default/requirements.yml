@@ -1,10 +1,16 @@
 ---
-
+# Install directly from GitHub instead of galaxy.ansible.com: the Galaxy API
+# frequently returns 503, which breaks CI on dependency installation.
 collections:
-  - name: ansible.posix
-  - name: community.docker
+  - name: https://github.com/ansible-collections/ansible.posix.git
+    type: git
+    version: 2.2.2
+  - name: https://github.com/ansible-collections/community.docker.git
+    type: git
     # https://github.com/ansible-collections/community.docker/issues/868
-    version: ">=4.1.0"
+    version: 5.4.2
 
 roles:
   - name: geerlingguy.postgresql
+    src: https://github.com/geerlingguy/ansible-role-postgresql.git
+    version: 4.3.0
