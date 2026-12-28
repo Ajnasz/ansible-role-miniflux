@@ -70,7 +70,7 @@
   community.postgresql.postgresql_query:
     login_unix_socket: /var/run/postgresql
     login_user: postgres
-    db: postgres
+    login_db: postgres
     query: "ALTER USER {{ miniflux_dbuser }} WITH SUPERUSER"
   become: yes
   become_user: postgres
@@ -93,7 +93,7 @@
   community.postgresql.postgresql_query:
     login_unix_socket: /var/run/postgresql
     login_user: postgres
-    db: postgres
+    login_db: postgres
     query: "ALTER USER {{ miniflux_dbuser }} WITH NOSUPERUSER"
   become: yes
   become_user: postgres
